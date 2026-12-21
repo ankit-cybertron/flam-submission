@@ -1,0 +1,11 @@
+corpus,lang,path,sha256,bytes
+sample,eng,/tmp/flamstarter/starter_kit/corpus_sample/eng_sample.txt,a9a232fdaab367df3eae3476d84bb91ed092d76f32fd0b4bb54ce4f8802473ed,458
+sample,hin,/tmp/flamstarter/starter_kit/corpus_sample/hin_sample.txt,8c3c668744b3ae971a7be645201746e6da98810a55014055d2d6e1658ae8f4da,774
+flores_devtest,eng,/home/hatch/workspace/flam-work/corpus/flores200_dataset/devtest/eng_Latn.devtest,612e9fbe87997617c0fa8fa8929654a4f49b728d96738112c2b86ef6a1d78d88,133108
+flores_devtest,hin,/home/hatch/workspace/flam-work/corpus/flores200_dataset/devtest/hin_Deva.devtest,5f5fd39acadca29fb044a0398e81869e48f37de979df086f2fad4a7d1fd2d015,338106
+flores_devtest,tam,/home/hatch/workspace/flam-work/corpus/flores200_dataset/devtest/tam_Taml.devtest,a18b26bf278e458f085c70173d6789d6108cb2e3346c81a1bd0f8aceb4ea30e4,422653
+flores_devtest,kan,/home/hatch/workspace/flam-work/corpus/flores200_dataset/devtest/kan_Knda.devtest,58e8ed5ef79cfd9994e7d4010d22b5ce72c3559f0c8e988fbde11fa58a720cd8,376492
+in22_conv,eng,/home/hatch/workspace/user/files/eng_Latn.txt,3a81d126557d4577025d68aa921cf24e4d729af1bba7b5692482c808774936d9,81427
+in22_conv,hin,/home/hatch/workspace/user/files/hin_Deva.txt,bbce8ed9d7ed128c9655528628ad6cc3c63513912a5ab681f35a07e53db98412,206135
+in22_conv,tam,/home/hatch/workspace/user/files/tam_Taml.txt,6c69e71485250edd28463bf796d7a51d05170f2ba1c2888436873a15e8e61de6,260391
+in22_conv,kan,/home/hatch/workspace/user/files/kan_Knda.txt,1d049e9117e3bdea274f1025142c45472b1c2b42f73e55d2147fd7ad26cdfb86,231340

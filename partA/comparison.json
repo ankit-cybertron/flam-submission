@@ -1,0 +1,653 @@
+{
+  "a1": {
+    "new_rows": 10,
+    "old_rows": 10,
+    "merge": {
+      "both": 10,
+      "left_only": 0,
+      "right_only": 0
+    },
+    "diffs": []
+  },
+  "a2": {
+    "new_rows": 70,
+    "old_rows": 70,
+    "merge": {
+      "both": 70,
+      "left_only": 0,
+      "right_only": 0
+    },
+    "diffs": []
+  },
+  "a3": {
+    "new_rows": 24,
+    "old_rows": 32,
+    "merge": {
+      "both": 24,
+      "right_only": 8,
+      "left_only": 0
+    },
+    "diffs": [
+      [
+        "vocab_size",
+        8,
+        [
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "eng",
+            "vocab_size_new": NaN,
+            "vocab_size_old": 262145
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "hin",
+            "vocab_size_new": NaN,
+            "vocab_size_old": 262145
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "kan",
+            "vocab_size_new": NaN,
+            "vocab_size_old": 262145
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "tam",
+            "vocab_size_new": NaN,
+            "vocab_size_old": 262145
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "eng",
+            "vocab_size_new": NaN,
+            "vocab_size_old": 262145
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "hin",
+            "vocab_size_new": NaN,
+            "vocab_size_old": 262145
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "kan",
+            "vocab_size_new": NaN,
+            "vocab_size_old": 262145
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "tam",
+            "vocab_size_new": NaN,
+            "vocab_size_old": 262145
+          }
+        ]
+      ],
+      [
+        "n_sent",
+        8,
+        [
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "eng",
+            "n_sent_new": NaN,
+            "n_sent_old": 1012
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "hin",
+            "n_sent_new": NaN,
+            "n_sent_old": 1012
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "kan",
+            "n_sent_new": NaN,
+            "n_sent_old": 1012
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "tam",
+            "n_sent_new": NaN,
+            "n_sent_old": 1012
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "eng",
+            "n_sent_new": NaN,
+            "n_sent_old": 1503
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "hin",
+            "n_sent_new": NaN,
+            "n_sent_old": 1503
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "kan",
+            "n_sent_new": NaN,
+            "n_sent_old": 1503
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "tam",
+            "n_sent_new": NaN,
+            "n_sent_old": 1503
+          }
+        ]
+      ],
+      [
+        "tok_per_sent",
+        8,
+        [
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "eng",
+            "tok_per_sent_new": NaN,
+            "tok_per_sent_old": 26.79
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "hin",
+            "tok_per_sent_new": NaN,
+            "tok_per_sent_old": 35.08
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "kan",
+            "tok_per_sent_new": NaN,
+            "tok_per_sent_old": 51.54
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "tam",
+            "tok_per_sent_new": NaN,
+            "tok_per_sent_old": 39.35
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "eng",
+            "tok_per_sent_new": NaN,
+            "tok_per_sent_old": 12.33
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "hin",
+            "tok_per_sent_new": NaN,
+            "tok_per_sent_old": 14.5
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "kan",
+            "tok_per_sent_new": NaN,
+            "tok_per_sent_old": 24.36
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "tam",
+            "tok_per_sent_new": NaN,
+            "tok_per_sent_old": 16.91
+          }
+        ]
+      ],
+      [
+        "sent_parity_vs_eng",
+        8,
+        [
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "eng",
+            "sent_parity_vs_eng_new": NaN,
+            "sent_parity_vs_eng_old": 1.0
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "hin",
+            "sent_parity_vs_eng_new": NaN,
+            "sent_parity_vs_eng_old": 1.309
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "kan",
+            "sent_parity_vs_eng_new": NaN,
+            "sent_parity_vs_eng_old": 1.924
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "tam",
+            "sent_parity_vs_eng_new": NaN,
+            "sent_parity_vs_eng_old": 1.469
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "eng",
+            "sent_parity_vs_eng_new": NaN,
+            "sent_parity_vs_eng_old": 1.0
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "hin",
+            "sent_parity_vs_eng_new": NaN,
+            "sent_parity_vs_eng_old": 1.175
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "kan",
+            "sent_parity_vs_eng_new": NaN,
+            "sent_parity_vs_eng_old": 1.975
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "tam",
+            "sent_parity_vs_eng_new": NaN,
+            "sent_parity_vs_eng_old": 1.371
+          }
+        ]
+      ],
+      [
+        "tok_per_word",
+        8,
+        [
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "eng",
+            "tok_per_word_new": NaN,
+            "tok_per_word_old": 1.238
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "hin",
+            "tok_per_word_new": NaN,
+            "tok_per_word_old": 1.384
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "kan",
+            "tok_per_word_new": NaN,
+            "tok_per_word_old": 3.24
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "tam",
+            "tok_per_word_new": NaN,
+            "tok_per_word_old": 2.374
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "eng",
+            "tok_per_word_new": NaN,
+            "tok_per_word_old": 1.248
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "hin",
+            "tok_per_word_new": NaN,
+            "tok_per_word_old": 1.33
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "kan",
+            "tok_per_word_new": NaN,
+            "tok_per_word_old": 3.384
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "tam",
+            "tok_per_word_new": NaN,
+            "tok_per_word_old": 2.403
+          }
+        ]
+      ],
+      [
+        "word_ratio_vs_eng",
+        8,
+        [
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "eng",
+            "word_ratio_vs_eng_new": NaN,
+            "word_ratio_vs_eng_old": 1.0
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "hin",
+            "word_ratio_vs_eng_new": NaN,
+            "word_ratio_vs_eng_old": 1.118
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "kan",
+            "word_ratio_vs_eng_new": NaN,
+            "word_ratio_vs_eng_old": 2.617
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "tam",
+            "word_ratio_vs_eng_new": NaN,
+            "word_ratio_vs_eng_old": 1.918
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "eng",
+            "word_ratio_vs_eng_new": NaN,
+            "word_ratio_vs_eng_old": 1.0
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "hin",
+            "word_ratio_vs_eng_new": NaN,
+            "word_ratio_vs_eng_old": 1.066
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "kan",
+            "word_ratio_vs_eng_new": NaN,
+            "word_ratio_vs_eng_old": 2.711
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "tam",
+            "word_ratio_vs_eng_new": NaN,
+            "word_ratio_vs_eng_old": 1.925
+          }
+        ]
+      ],
+      [
+        "tok_per_grapheme",
+        8,
+        [
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "eng",
+            "tok_per_grapheme_new": NaN,
+            "tok_per_grapheme_old": 0.205
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "hin",
+            "tok_per_grapheme_new": NaN,
+            "tok_per_grapheme_old": 0.413
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "kan",
+            "tok_per_grapheme_new": NaN,
+            "tok_per_grapheme_old": 0.577
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "tam",
+            "tok_per_grapheme_new": NaN,
+            "tok_per_grapheme_old": 0.399
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "eng",
+            "tok_per_grapheme_new": NaN,
+            "tok_per_grapheme_old": 0.232
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "hin",
+            "tok_per_grapheme_new": NaN,
+            "tok_per_grapheme_old": 0.416
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "kan",
+            "tok_per_grapheme_new": NaN,
+            "tok_per_grapheme_old": 0.682
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "tam",
+            "tok_per_grapheme_new": NaN,
+            "tok_per_grapheme_old": 0.426
+          }
+        ]
+      ],
+      [
+        "tok_per_byte",
+        8,
+        [
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "eng",
+            "tok_per_byte_new": NaN,
+            "tok_per_byte_old": 0.205
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "hin",
+            "tok_per_byte_new": NaN,
+            "tok_per_byte_old": 0.105
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "kan",
+            "tok_per_byte_new": NaN,
+            "tok_per_byte_old": 0.139
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "tam",
+            "tok_per_byte_new": NaN,
+            "tok_per_byte_old": 0.094
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "eng",
+            "tok_per_byte_new": NaN,
+            "tok_per_byte_old": 0.232
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "hin",
+            "tok_per_byte_new": NaN,
+            "tok_per_byte_old": 0.106
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "kan",
+            "tok_per_byte_new": NaN,
+            "tok_per_byte_old": 0.159
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "tam",
+            "tok_per_byte_new": NaN,
+            "tok_per_byte_old": 0.098
+          }
+        ]
+      ],
+      [
+        "unk_pct",
+        8,
+        [
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "eng",
+            "unk_pct_new": NaN,
+            "unk_pct_old": 0.0
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "hin",
+            "unk_pct_new": NaN,
+            "unk_pct_old": 0.0
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "kan",
+            "unk_pct_new": NaN,
+            "unk_pct_old": 0.0
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "tam",
+            "unk_pct_new": NaN,
+            "unk_pct_old": 0.0
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "eng",
+            "unk_pct_new": NaN,
+            "unk_pct_old": 0.0
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "hin",
+            "unk_pct_new": NaN,
+            "unk_pct_old": 0.0
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "kan",
+            "unk_pct_new": NaN,
+            "unk_pct_old": 0.0
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "tam",
+            "unk_pct_new": NaN,
+            "unk_pct_old": 0.0
+          }
+        ]
+      ],
+      [
+        "exact_rt_pct",
+        8,
+        [
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "eng",
+            "exact_rt_pct_new": NaN,
+            "exact_rt_pct_old": 100.0
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "hin",
+            "exact_rt_pct_new": NaN,
+            "exact_rt_pct_old": 100.0
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "kan",
+            "exact_rt_pct_new": NaN,
+            "exact_rt_pct_old": 100.0
+          },
+          {
+            "corpus": "flores_devtest",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "tam",
+            "exact_rt_pct_new": NaN,
+            "exact_rt_pct_old": 100.0
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "eng",
+            "exact_rt_pct_new": NaN,
+            "exact_rt_pct_old": 100.0
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "hin",
+            "exact_rt_pct_new": NaN,
+            "exact_rt_pct_old": 100.0
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "kan",
+            "exact_rt_pct_new": NaN,
+            "exact_rt_pct_old": 100.0
+          },
+          {
+            "corpus": "in22_conv",
+            "tokenizer": "hf:google/gemma-3-4b-it",
+            "lang": "tam",
+            "exact_rt_pct_new": NaN,
+            "exact_rt_pct_old": 100.0
+          }
+        ]
+      ]
+    ]
+  }
+}
