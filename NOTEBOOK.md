@@ -1,63 +1,57 @@
-# Notebook
+# Lab Logbook (20–21 Dec 2026)
 
-Chronological log: hypothesis → experiment → result → revision, including dead ends. Each entry separates: what I found, what I assumed, what I tested, then revision/doubt.
+Plain chronological log of what I tried, what broke, what surprised me, and what I changed.
 
+## 20 Dec 2026 — 18:00 IST | Track B (Serving & KV Cache)
 
----
+* **Setup:** FLM-4B, 28 layers, 8 KV heads, head dim 128, FP16 KV, L4 24 GB, `gpu_util` 0.92, ~1.6 GB overhead.
+* **First try (dead end):** Mixed binary GiB and decimal GB in the KV math. Got ~28.93 sequences, which did not match the logged utilization. Dropped mixed units and switched to decimal GB everywhere to keep units consistent.
+* **Math:** KV/token = $2 \times 28 \times 8 \times 128 \times 2 = 114,688$ B. One 4,096-token sequence = 0.46976 GB. Available budget = $24 \times 0.92 - 8.4 - 1.6 = 12.08$ GB $\rightarrow$ capacity ~25.72 full sequences (or ~29.4 at prompt length 3,584).
+* **Check against log:** Batch 24 sits at 0.93 util, 0 preemptions (wall 61.16 s, TTFT 500.5 ms, ITL 96.07 ms). Batch 32 hits 7 preemptions (wall 94.71 s); batch 48 hits 23 preemptions (wall 151.41 s). Throughput drops even though it's doing more work.
+* **Mechanism:** Over-admission with no length cap lets KV grow during decode until it overflows, triggering preemption and recompute waste ($\ge 25,088$ excess prompt tokens at batch 32; $\ge 82,432$ at batch 48). Not a FLOPs wall.
+* **Throughput check:** Batch-24 honest output goodput = $24 \times 512 / 61.16 = 200.9$ tok/s. Reported 1,607.4 counts prompt + generated (8x inflation on long prompts; 3x on short). Decode-only 249.8 tok/s is not end-to-end goodput.
+* **Options tested on paper:** Admission cap (~24) and FP8 KV (halves KV, needs quality check) kept. Bigger GPU / higher util rejected (just hides the mechanism). Prefix caching and chunked prefill unproven from the log.
+* **Open doubts:** TTFT $\times$ 24 reconstruction is only rough; p95 above wall clock and exact 0.97 saturation reason still not fully explained.
 
-## 20 Dec 2026, about 18:00 IST — Track B first
+## 20 Dec 2026 — 21:00 IST | Track A1 (Corpus & Hygiene)
 
-- **Given:** FLM-4B, 28 layers, 8 KV heads, head dim 128, FP16 KV, L4 24 GB, gpu_util 0.92, overhead about 1.6 GB.
-- **Assumption, not hypothesis:** use decimal GB consistently for GPU memory, weights and overhead, to keep units matched and calculation simple.
-- **Experiment:** KV/token = 2 × 28 × 8 × 128 × 2 = 114,688 B. Per 4,096-token sequence = 0.46976 GB. Budget = 24 × 0.92 − 8.4 − 1.6 = 12.08 GB. Capacity = 25.72 sequences.
-- **Result:** predicts 25 full long sequences; log shows batch 24 at 0.93 util, 0 preemptions; batch 32/48 saturated with 7/23 preemptions.
-- **Dead end:** binary GiB mixing predicted about 28.93 sequences and did not match logged utilization, so I rejected mixed units.
-- **Hypothesis:** over-admission with no length model lets KV grow in decode, overflow, then preemption/recompute waste. Not a FLOPs limit.
-- **Result:** batch-24 honest goodput = 24 × 512 ÷ 61.16 = 200.9 output tok/s; reported 1,607.4 counts prompt+generated, 8× inflation.
-- **Dead ends:** TTFT×24 reconstruction only approximate; prefix caching suggestive, not ruled out; p95 above wall clock and 0.97 saturation reason remain doubts.
-- **Revision:** cap concurrent long sequences about 24 first; FP8 alternative halves KV but needs quality validation. Check excess prompt tokens: 0 to batch 24, ≥25,088 at 32, ≥82,432 at 48 under recompute.
+* **Plan:** Need a clean parallel benchmark for `eng`, `hin`, `tam`, `kan`. Picked FLORES-200 `devtest` (1,012 formal sentences) + IN22-Conv `conv` (1,503 Indian conversational turns). Keeping them strictly separate—no pooling.
+* **Quick detour:** Looked at `starter_kit/corpus_sample/` (`eng_sample.txt`, `hin_sample.txt`) assuming it was a small parallel smoke test. Read line 1: English is about Bengaluru Airport, Hindi is about morning tea. All 10 lines are mismatched, plus double-space traps on eng L7 and hin L10. Useful only to reproduce `REPORT_v0`, useless for parallel cost.
+* **Suspicious about raw files:** Assumed published benchmarks like FLORES and IN22 would be spotless UTF-8, but ran a hygiene scan anyway to be sure.
+  * IN22-Conv: clean (0 double spaces, 0 edge spaces; just 4 non-NFC lines in Kannada).
+  * FLORES-200: surprisingly messy on Indic splits—Kannada has 213 double-space lines and 83 edge-space lines; Tamil has 75 double-space lines; Hindi has 93 non-NFC lines.
+* **Decision:** Leave raw files untouched on disk. Don't pre-clean them silently, because those exact double spaces and non-NFC lines will test `fertility.py` in A2.
 
-- **B1 detail:** prompt 3,584 capacity about 29.4 decimal; full 4,096 capacity 25.72. Short sweep utilization also matched decimal model.
-- **B2 detail:** batch 24 wall 61.16 s, TTFT 500.5 ms, ITL 96.07 ms; batch 32 wall 94.71 s, preempt 7; batch 48 wall 151.41 s, preempt 23. Throughput fell despite more work.
-- **B3 detail:** short inflation 3×, long 8×; decode-only 249.8 tok/s is not end-to-end goodput.
-- **Approaches considered to stop anomaly:** admission cap, FP8 KV, bigger GPU, higher utilization, prefix caching, chunked prefill. Cap/FP8 kept; bigger GPU/utilization rejected as masking mechanism; prefix/chunked unproven from log.
-- **Fix trade-off:** cap risks queue/TTFT; FP8 risks quality/kernel support; bigger GPU/utilization dropped as not answering mechanism.
+## 20 Dec 2026 — 23:00 IST | Track A2 (Auditing `fertility.py`)
 
+* **Suspicious about `random.seed(1337)` (dead end #1):** First read of `fertility.py`, I was hunting for logic bugs and immediately tripped over `random.seed(1337)` at the top. Why seed an RNG in a deterministic tokenizer script? Spent time tracing `random` thinking it was subsampling lines somewhere. Turned out to be a complete dead end—`random` is never called anywhere (`0.00%` effect).
+* **Suspicious about `NFC` normalization (dead end #2):** Saw `unicodedata.normalize("NFC", line)` and thought *this* had to be a bug for Indic scripts, especially after finding 93 non-NFC lines in FLORES Hindi. Ran a remove-one ablation expecting a real jump. Result: `-0.11%` on FLORES Hindi (`7.8651 -> 7.8564`), `0.00%` on IN22.
+  * **What I learned:** Never flag something as a bug just because it looks scary. Measure the delta first.
+* **What actually broke (`python partA/audit_a2.py`, isolated remove-one ablations):**
+  * `.lower()`: Breaks English BPE merges while Indic scripts have no case. Removing it drops FLORES eng by `-3.34%` (`1.2874 -> 1.2444`), IN22 eng by `-1.44%`, and `corpus_sample` eng by `-2.84%` (pushing `REPORT_v0`'s `5.89x` ratio to `6.06x`).
+  * `.split(" ")`: Counts consecutive spaces as empty words. Fixing to `.split()` raises FLORES Kannada by `+1.99%` (`22.5698 -> 23.0193`) and sample Hindi by `+2.01%`, but `0.00%` on clean IN22.
+  * Macro-avg (`sum(per_line)/n`): Wasn't sure how much per-line averaging would matter, but it noticeably overweights short conversational lines—switching to micro-avg (`total_tok / total_words`) drops IN22 eng by `-3.11%` and IN22 hin by `-1.40%`.
+* **Bigger realization (conceptual flaw):** Even after fixing every code bug, `tok/word` still lies about serving cost. Hindi uses more words than English for the same sentence, so `tok/word` understates Hindi cost (`-14.6%` FLORES, `-9.3%` IN22). Tamil and Kannada pack multiple English words into one word, so `tok/word` overstates their cost by `+30.6%` to `+40.4%`. Also checked `len(line)` vs grapheme clusters (`\X`): 31%–37% of Indic code points are combining marks (`0%` in English), so `tok/grapheme` is `+51%` to `+58%` higher than `tok/char`.
 
----
+## 21 Dec 2026 — 08:30 IST | Track A3 (Multi-Tokenizer & Denominators)
 
-## 20–21 Dec 2026 — Track A
+* **Retry / hiccup:** First A3 run failed to load `google/gemma-3-4b-it` because of gated HuggingFace access. Also caught a stale pasted CSV from an earlier draft and threw it out. Re-ran clean with supplied tokenizer files (`python partA/eval_a3.py`) across `gpt2`, `o200k_base`, `gemma-3-4b-it`, and `sarvam-1`.
+* **Thing I tried that backfired (`tok/utf8_byte`):** Thought UTF-8 bytes might be a clean, script-neutral denominator since every string has an exact byte length. Ran it and it completely reversed reality—on `o200k_base`, `gemma-3`, and `sarvam-1`, Indic languages came out `0.36x–0.73x` (looking 27%–64% *cheaper* than English) when actual token counts were `1.10x–2.11x` *higher*. Reason: ASCII is 1 byte/char, Indic UTF-8 is 3 bytes/char.
+  * **What I learned:** A denominator has to hold *meaning* constant across languages, not bytes, characters, or spaces. Only **tokens per parallel sentence** does that.
+* **Surprise on `sarvam-1` Hindi:** On `tok/word`, `sarvam-1` Hindi (`0.98x` FLORES / `0.99x` IN22) looked cheaper than English. Almost took it at face value until checking `tok/sentence`: Hindi actually takes `+14%` (FLORES) / `+10%` (IN22) more tokens.
+* **Smoking gun against `REPORT_v0`:** Under `gpt2`, Tamil (`0.997–0.999 tok/byte`) and Kannada (`0.978–0.979 tok/byte`) are basically raw byte fallback. Switching to `sarvam-1` cuts FLORES tokens/sentence by 82% (Hindi), 91% (Tamil), and 90% (Kannada), bringing the `6.6x–15.5x` gap down to `1.10x–1.46x`. Not a script property—just a 2019 English vocab.
+* **Routing math:** `sarvam-1` has an English tax (`+15.9%` FLORES / `+12.0%` IN22 vs `gemma-3`) and doesn't beat `gemma-3` on Hindi. Its real win is Kannada (`-26.8%` / `-17.2%`) and Tamil (`-8.6%` / `-5.8%`). Single-model break-even is ~56.8% English share (FLORES) / ~50.5% (IN22).
 
-- **Hypothesis:** starter fertility script and tokens/word hide Indic burden and contain measurable flaws.
-- **Experiment:** FLORES-200 devtest formal plus IN22-Conv conversational, English/Hindi/Kannada/Tamil; GPT-2, o200k, Gemma, Sarvam; tokens/parallel sentence headline.
-- **Result:** GPT-2 FLORES fertility eng 1.29, hin 7.87, kan 22.57, tam 25.13 tok/word. Lowercasing inflates English +3.45%; split(" ") understates Kannada about 2%; codepoint length understates Indic tok/char about 35%.
-- **Suspicious but fine:** random.seed(1337) zero effect; NFC ≤0.11% FLORES, 0% IN22.
-- **Dead ends:** sample corpus non-parallel, smoke only; token parity is not cost or quality; IN22 provenance/licence and tokenizer pins remain doubts; no code-mixed/output/latency claim.
-- **Revision:** conditional pilot only; break-even about 57% FLORES, 50% IN22 under equal Indic split; production metric p95 total tokens/completed request by language.
+## 21 Dec 2026 — 10:30 IST | Track C (3-Week Launch Plan)
 
+* **Constraints:** 6 languages formal, 1x A100 for 2 weeks, reviewer covers Hindi + Kannada only at 10 h/week, launch review in 3 weeks, zero API budget.
+* **Paths considered:** A (main-model SFT on synthetic pairs), B (small rewriter), C (prompt-only).
+* **First try (dead end):** Tried planning equal training across all 6 languages. Stepped back once I did the reviewer math: $10 \times 3 \times 30 = 900$ evaluations total. Reviewer time, not GPU time, is the real bottleneck. Shipping 4 unreviewed languages is unsafe, and main-model SFT/LoRA carries too much regression/rollback risk in 3 weeks.
+* **Revision:** Go with Path B (small rewriter on synthetic pairs), keep Path C as baseline/fallback, and ship only Hindi + Kannada. Kill switch at Day 10 if prompt-only already clears the bar, synthetic audit is dirty, or quality/latency misses target.
 
----
+## 21 Dec 2026 — 13:15 to 14:00 IST | Track A4 Memo & Final Wrap-Up
 
-## Retries, surprises and lessons
-
-- **Retry:** Part A rerun first missed Gemma because gated access failed; supplied tokenizer files later verified all eight Gemma tok/sentence values.
-- **Retry:** stale pasted CSV discarded; correct rerun values used.
-- **Surprise:** Sarvam Hindi better than English on tokens/sentence; lowercasing hurt only English; NFC tiny here but not universally benign.
-- **Surprise:** reported throughput looked better on long prompts while honest output goodput was worse.
-- **Lesson:** denominator chooses conclusion; tokens/word, tokens/sentence and output goodput answer different questions.
-- **Lesson:** reviewer time, not GPU time, was binding constraint in Part C.
-- **Doubt retained:** IN22 provenance, tokenizer pins, p95 anomaly, 0.97 saturation, unreviewed-language quality.
-
-
----
-
-## 21 Dec 2026, about 09:00–12:00 IST — Track C discussions
-
-- **Given:** six languages formal, A100 two weeks, reviewer Hindi+Kannada 10 h/week, launch review three weeks, no API budget.
-- **Paths:** A main-model SFT synthetic pairs, B small rewriter, C prompt-only.
-- **First try / dead end:** train all six equally; stepped back because reviewer constraint and fallback made equal quality indefensible.
-- **Dead end:** main-model SFT/LoRA longer-term but regression and rollback risk in three weeks; shipping all six unreviewed unsafe.
-- **Revision:** choose B trained on synthetic pairs, C baseline/fallback, ship only Hindi/Kannada.
-- **Arithmetic:** reviewer 10 × 3 × 30 = 900 evaluations, bottleneck; GPU generation/training small.
-- **Kill:** day 10 if prompt-only clears bar, synthetic audit dirty, or quality/latency thresholds missed.
-
+* **Wrote A4 recommendation memo:** Replaced `REPORT_v0` Section 1. Default English + Hindi to `gemma-3-4b-it` class; route Tamil/Kannada to `sarvam-1` only if volume justifies a second endpoint.
+* **Biggest caveat noted:** FLORES and IN22 are clean native-script translations—zero Hinglish/Tanglish/Kanglish, zero typos, and token count does not equal answer quality or latency.
+* **Production guardrail:** Monitor realized total tokens/request (prompt + completion, P50 & P95) by detected language and script relative to English.
+* **Final lesson across all three tracks:** The denominator decides the story—`tok/word`, `tok/utf8_byte`, `tok/sentence`, and honest output goodput all answer different questions. Always check what the metric is actually holding constant before making a budget or routing call.

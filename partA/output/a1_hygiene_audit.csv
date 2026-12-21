@@ -1,0 +1,9 @@
+corpus,lang,total_lines,empty_lines,edge_spaces,double_spaces,tabs,non_nfc_lines
+FLORES,eng,1012,0,0,0,0,0
+FLORES,hin,1012,0,18,6,0,93
+FLORES,tam,1012,0,0,75,0,2
+FLORES,kan,1012,0,83,213,0,7
+IN22,eng,1503,0,0,0,0,0
+IN22,hin,1503,0,0,0,0,0
+IN22,tam,1503,0,0,0,0,0
+IN22,kan,1503,0,0,0,0,4

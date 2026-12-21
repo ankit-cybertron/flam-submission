@@ -1,9 +1,0 @@
-corpus,tokenizer,equal_mean,mix70
-flores_devtest,gpt2,250.81,116.36
-flores_devtest,hf:google/gemma-3-4b-it,38.19,31.35
-flores_devtest,hf:sarvamai/sarvam-1,34.96,32.61
-flores_devtest,o200k_base,43.28,33.24
-in22_conv,gpt2,103.75,48.87
-in22_conv,hf:google/gemma-3-4b-it,17.02,14.21
-in22_conv,hf:sarvamai/sarvam-1,16.26,14.8
-in22_conv,o200k_base,19.29,14.92

@@ -1,0 +1,9 @@
+corpus_lang,clean_micro_fertility,fertility_ratio_vs_eng,tok_per_sent,cost_ratio_vs_eng,distortion_pct
+FLORES eng,1.2348,1.0,26.7233,1.0,0.0
+FLORES hin,7.8176,6.331,198.0899,7.413,-14.59
+FLORES tam,25.0478,20.284,415.1947,15.537,30.56
+FLORES kan,22.8202,18.48,363.0484,13.585,36.03
+IN22 eng,1.2432,1.0,12.2821,1.0,0.0
+IN22 hin,7.4413,5.986,81.0965,6.603,-9.35
+IN22 tam,24.4482,19.666,172.0319,14.007,40.4
+IN22 kan,20.779,16.714,149.5868,12.179,37.24
