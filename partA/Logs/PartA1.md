@@ -26,21 +26,12 @@
 ## 2. Raw-Text Hygiene & Unicode Audit
 
 * **Hypothesis:** Published benchmarks are clean UTF-8 with uniform single-space word boundaries.
-* **Finding:** `IN22-Conv` is whitespace-clean (`0` anomalies); `FLORES-200` Indic splits contain double/edge spaces and non-NFC lines.
-* **Decision:** Keep raw files **untouched** on disk (SHA-256 reproducibility). Do not pre-clean—these exact anomalies expose `starter_kit/fertility.py`'s `line.split(" ")` bug (`~2%` Kannada understatement on FLORES-200 vs. `0%` on IN22-Conv).
+* **Key findings (see heatmap):**
+  * **IN22-Conv:** Clean across all 4 languages (`0` whitespace anomalies; only `4` non-NFC lines in `kan`).
+  * **FLORES-200:** Raw whitespace & normalization anomalies concentrated in Indic splits—`kan` (`213` double spaces, `83` edge spaces), `tam` (`75` double spaces), and `hin` (`18` edge spaces, `6` double spaces, `93` non-NFC lines).
+* **Decision:** Keep raw files **untouched** on disk (SHA-256 reproducibility). Do not pre-clean—these anomalies expose `starter_kit/fertility.py`'s `line.split(" ")` bug (`~2%` Kannada understatement on FLORES-200 vs. `0%` on IN22-Conv).
 
 ![A1 Raw-Text Hygiene & Unicode Audit](../output/a1_hygiene_heatmap.png)
-
-| Corpus | Lang | Total Lines | Empty | Edge Spaces | Double Spaces | Tabs | Non-NFC Lines |
-|---|---|---:|---:|---:|---:|---:|---:|
-| FLORES-200 | `eng` | 1,012 | 0 | 0 | 0 | 0 | 0 |
-| FLORES-200 | `hin` | 1,012 | 0 | **18** | **6** | 0 | **93** |
-| FLORES-200 | `tam` | 1,012 | 0 | 0 | **75** | 0 | **2** |
-| FLORES-200 | `kan` | 1,012 | 0 | **83** | **213** | 0 | **7** |
-| IN22-Conv | `eng` | 1,503 | 0 | 0 | 0 | 0 | 0 |
-| IN22-Conv | `hin` | 1,503 | 0 | 0 | 0 | 0 | 0 |
-| IN22-Conv | `tam` | 1,503 | 0 | 0 | 0 | 0 | 0 |
-| IN22-Conv | `kan` | 1,503 | 0 | 0 | 0 | 0 | **4** |
 
 *Full audit CSV:* [`a1_hygiene_audit.csv`](../output/a1_hygiene_audit.csv)
 

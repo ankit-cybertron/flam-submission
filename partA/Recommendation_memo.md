@@ -22,7 +22,6 @@
 
 ## 2. Audit of `starter_kit/fertility.py` & Metric Choice
 
-### Code Bugs vs. Conceptual Distortion
 | Issue | Type | Measured Impact | Fix |
 |---|---|---|---|
 | `line.lower()` | Code bug | Inflates `eng` fertility by `+3.34%` (FLORES) / `+1.44%` (IN22); caseless Indic unaffected | Remove `.lower()` |
@@ -31,6 +30,8 @@
 | `tok/word` & `tok/char` | **Conceptual flaw** | **-14.6%** understatement (`hin`) to **+40.4%** overstatement (`tam`) vs. true `tok/sent` | Replace with `tok/parallel sent` |
 | `NFC` & `random.seed(1337)` | Harmless | `0.00%–0.11%` effect | No action needed |
 
+![A2 Isolated Ablation Heatmap](output/a2_ablation_heatmap.png)
+
 ![A2 Conceptual Distortion: tok/word vs tok/sent](output/a2_conceptual_distortion.png)
 
 ---
@@ -38,6 +39,8 @@
 ## 3. Multi-Tokenizer & Denominator Benchmark
 
 * **Denominator rule:** `tok/word` flips the sign (`0.98x` on `sarvam-1` Hindi when true cost is `1.14x`), `tok/grapheme` inflates Indic ratios, and `tok/utf8_byte` reverses conclusions (`0.36x–0.73x` vs. `1.10x–2.11x` actual). **Only `tok/parallel sent` is valid.**
+
+![A3 Absolute Tok/Sent Heatmap](output/a3_tok_per_sent_heatmap.png)
 
 ![A3 Denominator Distortion Heatmap](output/a3_denominator_comparison.png)
 

@@ -18,7 +18,6 @@ Using the serving specification and load-test benchmark log in [`../partA/starte
 |---|---|
 | [`Part_B_Capacity_Reconciliation_FLM-4B-Instruct.md`](./Part_B_Capacity_Reconciliation_FLM-4B-Instruct.md) | **Primary written report** covering B1–B4 derivations, log reconciliation, and deployment recommendations |
 | [`Capacity_Reconciliation_FLM-4B-Instruct.docx`](./Capacity_Reconciliation_FLM-4B-Instruct.docx) | Formatted Word export of the Part B report |
-| [`capacity.md`](./capacity.md) | Working derivations and step-by-step capacity notes |
 | [`Batch vs KV.png`](./Batch%20vs%20KV.png) | Visualization of KV-cache memory growth vs. batch size against the L4 24 GB ceiling |
 | [`bench-heatmap.png`](./bench-heatmap.png) | Benchmark sweep heatmap across batch sizes and prompt lengths |
 | [`image.png`](./image.png) / [`8bd43c6f-ace4-4056-83d4-b0100d1eecd6.png`](./8bd43c6f-ace4-4056-83d4-b0100d1eecd6.png) | Supporting diagnostic figures referenced in the report |

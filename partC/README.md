@@ -23,7 +23,8 @@ The product team wants the assistant's replies to sound **casual and conversatio
 
 | Path | Description |
 |---|---|
-| [`Casualisation_Memo.md`](./Casualisation_Memo.md) | **Primary deliverable:** ≤1-page decision memo with explicit assumptions, capacity arithmetic, success/kill thresholds, and Day 1 plan |
+| [`Casualisation_Memo.md`](./Casualisation_Memo.md) | **Primary deliverable:** ≤1-page decision memo with explicit assumptions, rollout & option matrices, capacity arithmetic, success/kill thresholds, and Day 1 plan |
+| [`casualisation_bottleneck.png`](./casualisation_bottleneck.png) | **Visual:** Resource bottleneck (GPU vs. reviewer capacity) and 3-week execution timeline with Day-10 kill gate |
 
 ---
 

@@ -1,8 +1,7 @@
 # Part C: Casualisation Memo
 
-## 1. Recommendation & Language Scope
+## 1. Recommendation & Language Rollout Matrix
 * **Chosen path:** Ship a **small (≤1B) inference-time rewriter** (Path b), SFT-trained on locally generated synthetic formal-to-casual pairs (adapting Path a), with **prompt-only** (Path c) as Day-1 baseline and fallback.
-* **Language gate:** Ship rewriter for **Hindi & Kannada only** (reviewed languages); keep **Tamil, Telugu, Bengali, Marathi** on prompt-only until native review exists (no equal-quality claim for unreviewed languages).
 * **Why not main-model SFT / LoRA now:** Viable longer-term, but risks silent regressions and slow rollback within 3 weeks; prompt-only alone risks drifting back to textbook register.
 
 | Path | Upside | Risk | Verdict |
@@ -10,6 +9,12 @@
 | **Prompt-only (c)** | Day-1 ready, zero training | Register drift to formal | **Baseline / Fallback** |
 | **Main-model SFT (a)** | No extra serving hop | Silent regressions, slow rollback | **Reject in 3-week window** |
 | **Small rewriter ≤1B (b)** | Controllable, removable, fast rollback | Added latency, synthetic corpus quality | **Choose (kill-gated)** |
+
+| Language | Reviewer Coverage | Day-1 | Week-3 Launch | Quality Claim |
+|---|---|---|---|---|
+| **Hindi (`hin`)** | Yes (`10 h/wk` shared) | Prompt-only | **Rewriter (kill-gated)** | Blind-evaluated (`n=150`) |
+| **Kannada (`kan`)** | Yes (`10 h/wk` shared) | Prompt-only | **Rewriter (kill-gated)** | Blind-evaluated (`n=150`) |
+| **Tamil, Telugu, Bengali, Marathi** | None | Prompt-only | **Prompt-only only** | No equal-quality claim until reviewed |
 
 ---
 

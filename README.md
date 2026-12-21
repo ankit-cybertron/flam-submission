@@ -12,9 +12,9 @@ Start here to inspect each deliverable directly:
 |---|---|---|---:|
 | **Lab Notebook** | [`NOTEBOOK.md`](./NOTEBOOK.md) | Chronological hypothesis → experiment → result → revision log | Graded |
 | **AI Disclosure** | [`AI_USAGE.md`](./AI_USAGE.md) | Honest summary of where AI helped vs. misled | Required |
-| **Part A — Tokenizer Audit** | [`partA/Recommendation_memo.md`](./partA/Recommendation_memo.md) | [`partA/README.md`](./partA/README.md) · [`partA/Logs/`](./partA/Logs/) · [`partA/partA1.ipynb`](./partA/partA1.ipynb) | 50 |
-| **Part B — Capacity Reconciliation** | [`partB/Part_B_Capacity_Reconciliation_FLM-4B-Instruct.md`](./partB/Part_B_Capacity_Reconciliation_FLM-4B-Instruct.md) | [`partB/README.md`](./partB/README.md) · [`partB/capacity.md`](./partB/capacity.md) · [`partB/Capacity_Reconciliation_FLM-4B-Instruct.docx`](./partB/Capacity_Reconciliation_FLM-4B-Instruct.docx) | 20 |
-| **Part C — Decision Memo** | [`partC/memo.md`](./partC/memo.md) | [`partC/README.md`](./partC/README.md) | 15 |
+| **Part A — Tokenizer Audit** | [`partA/Recommendation_memo.md`](./partA/Recommendation_memo.md) | [`partA/README.md`](./partA/README.md) · [`partA/Logs/`](./partA/Logs/) · [`partA/notebook.ipynb`](./partA/notebook.ipynb) | 50 |
+| **Part B — Capacity Reconciliation** | [`partB/Capacity_Reconciliation_FLM-4B-Instruct.md`](./partB/Capacity_Reconciliation_FLM-4B-Instruct.md) | [`partB/README.md`](./partB/README.md) · [`partB/capacity.md`](./partB/capacity.md) · [`partB/Capacity_Reconciliation_FLM-4B-Instruct.docx`](./partB/Capacity_Reconciliation_FLM-4B-Instruct.docx) | 20 |
+| **Part C — Decision Memo** | [`partC/Casualisation_Memo.md`](./partC/Casualisation_Memo.md) | [`partC/README.md`](./partC/README.md) · [`partC/casualisation_bottleneck.png`](./partC/casualisation_bottleneck.png) | 15 |
 
 ---
 
@@ -37,17 +37,18 @@ flam-submission/
 │   ├── README.md              # Part A problem statement, file map & reproduction guide
 │   ├── Recommendation_memo.md # A4: ≤1-page leadership memo replacing REPORT_v0 §1
 │   ├── Logs/                  # Detailed write-ups for A1, A2, and A3
-│   ├── partA1.ipynb           # End-to-end reproducible notebook (A1–A4)
+│   ├── notebook.ipynb           # End-to-end reproducible notebook (A1–A4)
 │   ├── fertility.py           # Working tokenizer benchmark script
 │   ├── corpus/                # FLORES-200 devtest + IN22-Conv parallel text splits
 │   ├── output/                # Generated CSV tables and visual heatmaps/plots
 │   └── starter_kit/           # Untouched original starter files (incl. bench/ for Part B)
 ├── partB/                     # Serving capacity reconciliation (B1–B4)
 │   ├── README.md              # Part B problem statement, file map & summary
-│   ├── Part_B_Capacity_Reconciliation_FLM-4B-Instruct.md
+│   ├── Capacity_Reconciliation_FLM-4B-Instruct.md
 │   ├── Capacity_Reconciliation_FLM-4B-Instruct.docx
 │   ├── capacity.md
 │   └── *.png                  # KV-capacity and benchmark heatmap plots
 └── partC/                     # Multilingual casualization decision memo
     ├── README.md              # Part C scenario, constraints & file map
-    └── memo.md                # ≤1-page recommendation memo
+    ├── Casualisation_Memo.md  # ≤1-page recommendation memo
+    └── casualisation_bottleneck.png # Resource bottleneck & Day-10 kill-gate chart

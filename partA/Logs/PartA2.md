@@ -10,22 +10,13 @@
 
 ---
 
-## 2. Full Remove-One Ablation Matrix (`gpt2`)
+## 2. Full Remove-One Ablation Heatmap (`gpt2`)
+
+* **What the heatmap shows:** Removing `.lower()` drops English fertility (`-3.34%` FLORES, `-1.44%` IN22); fixing `.split(" ")` raises FLORES Kannada (`+1.99%`) and Tamil (`+0.50%`); switching to micro-average drops IN22 English (`-3.11%`) and Hindi (`-1.40%`); removing `NFC` is negligible (`-0.11%` max).
 
 ![A2 Isolated Ablation Heatmap](../output/a2_ablation_heatmap.png)
 
-| Corpus / Lang | Baseline | `no_lower` | Δ `no_lower` | `proper_split` | Δ `proper_split` | `micro_avg` | Δ `micro_avg` | `no_nfc` | Δ `no_nfc` |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| FLORES `eng` | 1.2874 | 1.2444 | **-3.340%** | 1.2874 | +0.000% | 1.2782 | -0.715% | 1.2874 | +0.000% |
-| FLORES `hin` | 7.8651 | 7.8647 | -0.005% | 7.8669 | +0.023% | 7.8247 | -0.514% | 7.8564 | -0.111% |
-| FLORES `tam` | 25.1270 | 25.1256 | -0.006% | 25.2523 | +0.499% | 24.9004 | -0.902% | 25.1273 | +0.001% |
-| FLORES `kan` | 22.5698 | 22.5686 | -0.005% | 23.0193 | **+1.992%** | 22.2970 | -1.209% | 22.5723 | +0.011% |
-| IN22 `eng` | 1.3025 | 1.2838 | **-1.436%** | 1.3025 | +0.000% | 1.2620 | **-3.109%** | 1.3025 | +0.000% |
-| IN22 `hin` | 7.5470 | 7.5470 | +0.000% | 7.5470 | +0.000% | 7.4413 | **-1.401%** | 7.5470 | +0.000% |
-| IN22 `tam` | 24.4291 | 24.4291 | +0.000% | 24.4291 | +0.000% | 24.4482 | +0.078% | 24.4291 | +0.000% |
-| IN22 `kan` | 20.7436 | 20.7436 | +0.000% | 20.7436 | +0.000% | 20.7790 | +0.171% | 20.7436 | +0.000% |
-
-*Full CSV:* [`a2_ablation_audit.csv`](../output/a2_ablation_audit.csv)
+*Full ablation CSV:* [`a2_ablation_audit.csv`](../output/a2_ablation_audit.csv)
 
 ---
 
@@ -50,19 +41,10 @@
 ## 4. Conceptual Flaw (Right Code, Wrong Metric — Largest Distortion)
 
 * **`tok/word` fails semantic equivalence:** Whitespace words are not constant units of meaning across languages.
-  * **Hindi** uses *more* whitespace words than English → `tok/word` **understates** true request-cost inflation (`-9.4%` to `-14.6%`).
+  * **Hindi** uses *more* whitespace words than English → `tok/word` **understates** true request-cost inflation (`-9.3%` IN22 to `-14.6%` FLORES).
   * **Tamil & Kannada** are agglutinative (packing multiple English words into one whitespace word) → `tok/word` **overstates** true cost inflation (`+30.6%` to `+40.4%`).
 * **`tok/char` fails script equivalence:** Python `len(line)` counts raw Unicode code points (splitting base consonants, matras, and viramas), so `REPORT_v0`'s claim that `tok/char` "independently confirms" per-word cost is invalid.
 
 ![A2 Conceptual Distortion: tok/word vs tok/sent](../output/a2_conceptual_distortion.png)
 
-| Corpus / Lang | Clean `tok/word` Ratio (vs. `eng`) | True `tok/sent` Ratio (vs. `eng`) | `tok/word` Distortion |
-|---|---:|---:|---:|
-| FLORES `hin` | `6.33x` | `7.41x` | **-14.6%** (understates) |
-| FLORES `tam` | `20.28x` | `15.54x` | **+30.6%** (overstates) |
-| FLORES `kan` | `18.48x` | `13.59x` | **+36.0%** (overstates) |
-| IN22 `hin` | `5.99x` | `6.60x` | **-9.4%** (understates) |
-| IN22 `tam` | `19.67x` | `14.01x` | **+40.4%** (overstates) |
-| IN22 `kan` | `16.71x` | `12.18x` | **+37.2%** (overstates) |
-
-*Full CSV:* [`a2_conceptual_clean.csv`](../output/a2_conceptual_clean.csv)
+*Full conceptual audit CSV:* [`a2_conceptual_clean.csv`](../output/a2_conceptual_clean.csv)
