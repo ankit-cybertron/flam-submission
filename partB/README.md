@@ -20,6 +20,7 @@ Using the serving specification and load-test benchmark log in [`../partA/starte
 | [`Capacity_Reconciliation_FLM-4B-Instruct.docx`](./Capacity_Reconciliation_FLM-4B-Instruct.docx) | Formatted Word export of the Part B report |
 | [`Batch vs KV.png`](./Batch%20vs%20KV.png) | Visualization of KV-cache memory growth vs. batch size against the L4 24 GB ceiling |
 | [`bench-heatmap.png`](./bench-heatmap.png) | Benchmark sweep heatmap across batch sizes and prompt lengths |
+| [`b3_honest_goodput.png`](./b3_honest_goodput.png) | B3 audit: reported (3×–8× inflated) vs. honest output goodput and L4 bandwidth roofline |
 | [`image.png`](./image.png) / [`8bd43c6f-ace4-4056-83d4-b0100d1eecd6.png`](./8bd43c6f-ace4-4056-83d4-b0100d1eecd6.png) | Supporting diagnostic figures referenced in the report |
 
 **Source Inputs:**
