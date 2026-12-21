@@ -45,9 +45,7 @@ FLM-4B-Instruct uses Grouped-Query Attention (GQA).
 
 Checking the predicted 25.72-sequence capacity (25 whole sequences) against the logged runs:
 
-![Batch versus KV and preemptions](figures/batch-kv-preemptions.png)
-
-![Batch versus KV utilization](figures/batch-vs-kv.png)
+![Batch versus KV and preemptions](image.png)
 
 *Figure 1\. KV-cache utilization and preemption onset across short-context (512+256) and long-context (3,584+512) sweeps. Source: bench/bench\_log.csv.*
 
@@ -75,7 +73,7 @@ On the long-context sweep (prompt\_len \= 3,584, gen\_len \= 512), reported\_tok
 
 ## **Mechanism**
 
-![Whole benchmark log heatmap](figures/bench-heatmap.png)
+![Long prompt 3584, gen 512: batch 24 vs 32 vs 48](8bd43c6f-ace4-4056-83d4-b0100d1eecd6.png)
 
 *Figure 2\. Long-context throughput, latency, and preemption metrics at batch sizes 24, 32, and 48 (prompt 3,584, gen 512). Source: bench/bench\_log.csv.*
 
