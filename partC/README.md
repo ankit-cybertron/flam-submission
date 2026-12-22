@@ -1,36 +1,28 @@
-# Part C — Multilingual Casualization Decision Memo (15 pts)
+# Part C : Multilingual Casualisation Decision Memo (15 pts)
 
-## Problem Statement
+Notes:
+- Goal: make assistant replies casual and conversational in Hindi, Kannada, Tamil, Telugu, Bengali, and Marathi.
+- Options: (a) SFT on synthetic casualised pairs, (b) a ≤1B inference-time rewriter, (c) prompt-engineering only.
+- Constraints: `1×` A100-80GB for `2` weeks; `1` native reviewer (Hindi + Kannada) at `10 h/week`; launch review in `3` weeks; `$0` external API budget.
+- Required (`≤1` page): labelled assumptions, back-of-envelope arithmetic, a success metric with a number, a kill criterion with a date, and the Day-1 experiment.
+- Memory and KV calculations use SI decimal GB (`1 GB = 10^9 B`).
 
-The product team wants the assistant's replies to sound **casual and conversational** across six Indian languages—**Hindi, Kannada, Tamil, Telugu, Bengali, and Marathi**—because current outputs sound too formal/textbook.
-
-**Options on the table:**
-1. **(a) Main-model SFT:** Supervised fine-tuning pass on synthetic "casualized" response pairs.
-2. **(b) Small inference-time rewriter:** Train a small (`≤1B`) post-processing rewriter model after the main model.
-3. **(c) Prompt-engineering only:** Style/register instructions at inference time with zero training.
-
-**Hard Constraints:**
-- **Compute:** 1× A100-80GB GPU for 2 weeks
-- **Human Review:** 1 native-speaker reviewer covering **Hindi + Kannada only** at `10 hours/week`
-- **Timeline:** Launch review in **3 weeks**
-- **Budget:** `$0` external API budget
-
-**Required Sections (≤1 page):** Explicitly labeled assumptions, back-of-envelope arithmetic (data volume, training/serving cost, reviewer throughput), a success metric with a numeric threshold, a kill criterion (what stops the chosen path and by when), and the exact Day 1 experiment.
-
----
-
-## Directory & File Map
+## File Map
 
 | Path | Description |
 |---|---|
-| [`Casualisation_Memo.md`](./Casualisation_Memo.md) | **Primary deliverable:** ≤1-page decision memo with explicit assumptions, rollout & option matrices, capacity arithmetic, success/kill thresholds, and Day 1 plan |
-| [`casualisation_bottleneck.png`](./casualisation_bottleneck.png) | **Visual:** Resource bottleneck (GPU vs. reviewer capacity) and 3-week execution timeline with Day-10 kill gate |
-
----
+| [`Casualisation_Memo.md`](./Casualisation_Memo.md) | Primary deliverable: the `≤1`-page decision memo |
+| [`Prior_Work_and_Evidence.md`](./Prior_Work_and_Evidence.md) | Defence appendix (outside page limit); each citation marked `✓` checked or `○` not re-checked |
+| [`casualisation_bottleneck.png`](./casualisation_bottleneck.png) | Figure showing `3.1 / 252 GPU-h` vs. `900 / 900` reviewer allocations, Day-2 and Day-10 kill gates |
 
 ## Decision Summary
 
-- **Binding constraint:** Human review capacity (`10 h/week × 3 weeks × ~30 evals/hr = ~900 evaluations` total, restricted to Hindi and Kannada), not A100 GPU hours.
-- **Chosen path:** **Path (b) — small (`≤1B`) rewriter** trained on synthetic pairs, using **Path (c) prompt-engineering** as the Day 1 baseline and production fallback, and **shipping only Hindi and Kannada** at week 3 (deferring unreviewed Tamil, Telugu, Bengali, and Marathi until reviewer coverage exists).
-- **Why not Path (a) (main-model SFT) or shipping all 6 languages:** Main-model SFT carries regression and rollback risk inside a 3-week window, and shipping 4 unreviewed languages violates quality safety.
-- **Kill gate:** Day 10 checkpoint—abandon the rewriter if prompt-only already clears the quality bar, synthetic data audits fail, or rewriter quality/latency misses thresholds.
+- **Binding constraint:** Reviewer capacity (`900 / 900` judgements, Hindi + Kannada, incl. `60` slack), not GPU time (`3.1 GPU-h` of `252`, `1.2%`; `~11%` if the teacher is `10×` slower; `44%` if both `10×` slower and `10%` keep rate).
+- **Choice:** Path (b), a quantized `≤1B` rewriter on filtered synthetic pairs, with Path (c) as Day-1 baseline and fallback. Ship Hindi and Kannada only; Tamil, Telugu, Bengali, and Marathi stay formal until reviewed.
+- **Why not (a):** Main-model SFT cannot be regression-tested or rolled back in `3` weeks.
+- **Latency and KV (added end-to-end, not TTFT):** INT4 only; expected added end-to-end latency is `+1.0 s` (Hindi) / `+1.6 s` (Kannada) per `250`-English-token reply (`INT4` co-hosting: `1.10 GB = 2.3` 4K KV slots, `9.1%`).
+- **Gates:** Day 2 (prompt-only `≥70%` over formal → ship prompt-only), Day 10 (audit, pilot, and added end-to-end latency tripwires), launch (`≥65%` over prompt-only and over formal, `≤5%` drift).
+
+## Key Figure
+
+![Part C: Binding Constraint and 3-Week Kill Gates](./casualisation_bottleneck.png)

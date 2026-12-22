@@ -1,47 +1,51 @@
-# Part A3 — Multi-Tokenizer & Multi-Denominator Comparison
+# Step 6 : Multi-Denominator Results & Routing Analysis (A3)
 
-* **Setup:** Clean preprocessing (raw text, no `.lower()`, proper `.split()`, micro-averaged `total_tokens / total_denominator`) across 4 tokenizers × 4 denominators on `FLORES-200` (1,012 sentences) and `IN22-Conv` (1,503 utterances).
-* **Full data:** [`a3_multitokenizer_denominators.csv`](../output/a3_multitokenizer_denominators.csv)
+> Part A flow: [`01_starter_kit_audit`](./01_starter_kit_audit.md) → [`02_corpus_comparison`](./02_corpus_comparison.md) → [`PartA1`](./PartA1.md) → [`PartA2`](./PartA2.md) → [`03_tokenizer_comparison`](./03_tokenizer_comparison.md) → **`PartA3`** → [`evidence_summary`](./evidence_summary.md) → [`Recommendation_memo`](../Recommendation_memo.md)
 
----
+Notes:
+- Tokenizer selection and headline `Tok/Sent` table are in [`03_tokenizer_comparison.md`](./03_tokenizer_comparison.md).
+- Reproduced by [`../notebook.ipynb`](../notebook.ipynb) Block 5 (`strip()` only, no `.lower()`, no `NFC`, `.split()`, micro-averaged `Σtok ÷ Σdenom`, `add_special_tokens=False`). Full CSV: `output/a3_multitokenizer_denominators.csv`.
+- Routing math is strictly an input-token bound, not money saving.
 
-## 1. Absolute Cost (`Tok/Sent`) & Relative Ratio Heatmaps (`FLORES` / `IN22`)
+## 1. Which Single Denominator Drives Decisions?
 
-* **Absolute cost (`Tok/Sent`):** Moving from `gpt2` to `sarvam-1` cuts FLORES tokens/sentence by **82.1% (`hin`)**, **91.3% (`tam`)**, and **89.6% (`kan`)**. `gemma-3-4b-it` is cheapest on `eng` (`26.79 / 12.33`) and `hin` (`35.10 / 14.50`), while `sarvam-1` leads on `tam` (`35.96 / 15.93`) and `kan` (`37.74 / 20.16`).
+Use tokens per parallel sentence (`Σtok(lang) ÷ Σtok(eng)` on parallel data). It is the only denominator that holds semantic meaning constant; other denominators distort or reverse the sign:
+
+| Denominator | What Breaks | Concrete Example | Verdict |
+|---|---|---|---|
+| `tok/parallel_sent` | — (holds meaning constant) | `sarvam-1` `hin`: `1.14×` FLORES / `1.10×` IN22 | Use for input-token comparison |
+| `tok/word` | Morphology (word boundaries) | Makes `sarvam-1` `hin` look cheaper (`0.98×–0.99×`) when true cost is `+10%–14%`; inflates `tam` (`1.51×–1.62×` vs. `1.15×–1.16×`) | Reject (flips sign) |
+| `tok/grapheme` | Script compactness (abugidas) | Inflates `sarvam-1` `hin` to `1.76×` vs. `1.14×` actual | Reject (inflates) |
+| `tok/utf8_byte` | Byte width (`1 B` ASCII vs. `3 B` Indic) | Makes every modern tokenizer look `0.36×–0.73×` cheaper than English | Reject (reverses sign) |
 
 ![A3 Absolute Tok/Sent Heatmap](../output/a3_tok_per_sent_heatmap.png)
 
-* **Denominator distortion:** `tok/word` understates Hindi (even flipping `sarvam-1` Hindi to `0.98x` when true cost is `1.14x`), `tok/grapheme` inflates Indic ratios, and `tok/utf8_byte` makes every modern tokenizer look `0.36x–0.73x` *cheaper* than English.
-
 ![A3 Denominator Distortion Heatmap](../output/a3_denominator_comparison.png)
 
----
+## 2. `NFC` Sensitivity Check (`raw → NFC`, micro-avg, `FLORES hin`)
 
-## 2. Which Single Number Drives Routing & Cost?
+On the exact same `93` non-NFC lines in `FLORES hin`, `NFC` does not move every tokenizer in the same direction, so do not assume `NFC` is harmless:
 
-* **Decision metric:** **Tokens per parallel sentence** (`Total Tokens(lang) / Total Tokens(eng)` on a parallel corpus).
-* **Why:** Compute FLOPs, KV-cache footprint, context consumption, and token billing scale with total tokens per unit of **semantic meaning**.
+| Tokenizer | Raw Tokens | NFC Tokens | Δ (`raw → NFC`, micro) |
+|---|---:|---:|---:|
+| `gpt2` | `200,467` | `200,688` | `+0.110%` |
+| `o200k_base` | `42,276` | `42,247` | `−0.069%` |
+| `gemma-3-4b-it` | `35,521` | `35,502` | `−0.053%` |
+| `sarvam-1` | `35,938` | `35,554` | `−1.069%` (`384` tok saved) |
 
-| Denominator | What Fails | Concrete Distortion Example | Verdict |
+## 3. Leaving `gpt2` vs. Language Routing (`a3_routing_breakeven.csv`)
+
+- **Primary win (leave `gpt2`):** Switching to modern tokenizers cuts Indic input tokens by `78.9%–91.3%` (`gpt2` collapses to `0.997–0.999 tok/byte` on `tam` and `0.978–0.979` on `kan`).
+- **Secondary win (route by script/language — input-token bound, not money saving):** `sarvam-1` pays a `+12.0%–15.9%` English tax vs. `gemma-3-4b-it` (and `+1.2%–4.4%` on `hin`), while `gemma-3` pays a `+20.9%–36.6%` Kannada penalty vs. `sarvam-1` (`sarvam-1` reduces Kannada input tokens by `26.8%` FLORES / `17.3%` IN22 and Tamil by `8.6%` / `5.8%`).
+
+| Strategy (equal 25/25/25/25 mix) | Routing Rule | Mean `Tok/Sent` (FLORES / IN22) | Break-Even / Input-Token Reduction |
 |---|---|---|---|
-| **`tok/parallel sent`** | — (holds meaning constant) | True request cost (`1.10x–1.46x` on `sarvam-1`) | **Use for routing & cost** |
-| `tok/word` | Morphology (word boundaries) | `sarvam-1` Hindi shows `0.98x–0.99x` ("cheaper" than `eng`) when true cost is **+10% to +14%**; overstates Tamil (`1.51x–1.62x` vs. `1.15x–1.16x`) | **Reject** (flips sign) |
-| `tok/grapheme` | Script compactness (abugidas) | Indic text has ~30–35% fewer graphemes/sentence → inflates `sarvam-1` Hindi to `1.76x` vs. `1.14x` actual | **Reject** (inflates) |
-| `tok/utf8_byte` | Byte-width (1 B ASCII vs. 3 B Indic) | Understates Indic cost by **60.5%–69.3%**, making every modern tokenizer look `0.36x–0.73x` *cheaper* than English | **Reject** (reverses sign) |
-
----
-
-## 3. Refuting `REPORT_v0` & Routing Implications
+| Single: `gemma-3-4b-it` | All → `gemma-3-4b-it` | `38.20 / 17.02` | Fewer input tokens if English share `>56.8%` (FLORES) / `>50.5%` (IN22) |
+| Single: `sarvam-1` | All → `sarvam-1` | `35.06 / 16.26` | Fewer input tokens if English share `<56.8%` (FLORES) / `<50.5%` (IN22) |
+| Language-Routed | `eng`+`hin` → `gemma-3`<br>`tam`+`kan` → `sarvam-1` | `33.90 / 15.73` | `−11.3% / −7.6%` vs. `gemma-3`; `−3.3% / −3.3%` vs. `sarvam-1` |
 
 ![A4 Routing & Break-Even Comparison](../output/a4_routing_comparison.png)
 
-* **Vocabulary collapse, not a script property:** Under `gpt2`, Tamil (`0.997–0.999 tok/byte`) and Kannada (`0.978–0.979 tok/byte`) degrade to near-100% raw UTF-8 byte fallback.
-* **No single tokenizer dominates every language:**
-  * `sarvam-1` pays an **English tax** of **+15.9%** (FLORES) / **+12.0%** (IN22) vs. `gemma-3-4b-it`, and is slightly costlier on **Hindi** (`+1.2%` / `+4.4%`).
-  * `sarvam-1` wins decisively on **Kannada** (`-26.8%` FLORES / `-17.3%` IN22 vs. `gemma-3-4b-it`) and **Tamil** (`-8.6%` / `-5.8%`).
+Scope caveat: assumes input-only tokens, equal 4-language mix (equal 3-way Indic split for break-evens), equal `$/token`, equal output length, and equal quality. Both modern LLMs are proxies (the serving model's `128k` tokenizer is unavailable), and the `6.38` pp break-even swing (`50.45%` vs. `56.83%`) is within domain/register noise.
 
-| Serving Strategy | Routing Rule | Equal 4-Lang Mean `Tok/Sent` (FLORES / IN22) | Savings / Break-Even |
-|---|---|---|---|
-| **Single: `gemma-3-4b-it`** | All languages → `gemma-3-4b-it` | `38.20 / 17.02` | Cheaper if English share **>56.8%** (FLORES) / **>50.5%** (IN22) |
-| **Single: `sarvam-1`** | All languages → `sarvam-1` | `35.06 / 16.26` | Cheaper if English share **<56.8%** (FLORES) / **<50.5%** (IN22) |
-| **Language-Routed** | `eng` + `hin` → `gemma-3-4b-it`<br>`tam` + `kan` → `sarvam-1` | **`33.90 / 15.73`** | **-11.3% / -7.6%** vs. `gemma-3` only; **-3.3% / -3.3%** vs. `sarvam-1` only (zero English tax) |
+Next: final `≤1`-page decision memo in [`../Recommendation_memo.md`](../Recommendation_memo.md); TL;DR of dead ends in [`evidence_summary.md`](./evidence_summary.md).
